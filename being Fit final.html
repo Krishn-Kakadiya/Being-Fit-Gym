@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Being Fit — Forge Your Legend</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --black:#0a0a0a;--dark:#111;--card:#161616;--card2:#1c1c1c;
+  --accent:#e8ff00;--accent2:#ff3c00;--white:#f5f5f0;--muted:#888;
+  --border:rgba(255,255,255,0.07);--success:#00e676;--danger:#ff1744;--info:#00b0ff;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Montserrat',sans-serif;overflow-x:hidden;cursor:none}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--dark)}::-webkit-scrollbar-thumb{background:var(--accent)}
+input,select,textarea{background:var(--card2);border:1px solid var(--border);color:var(--white);padding:11px 14px;font-family:'Montserrat',sans-serif;font-size:13px;width:100%;outline:none;transition:border-color .3s;border-radius:0}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+select option{background:var(--card)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes scrollAnim{from{left:-100%}to{left:100%}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* CURSOR */
+.cursor{position:fixed;top:0;left:0;width:12px;height:12px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference}
+.cursor-ring{position:fixed;top:0;left:0;width:40px;height:40px;border:1px solid var(--accent);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .15s ease-out;opacity:.5}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:24px 60px;background:linear-gradient(to bottom,rgba(10,10,10,.95),transparent);transition:all .4s}
+nav.scrolled{background:rgba(10,10,10,.95);backdrop-filter:blur(20px);padding:16px 60px;border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:4px;color:var(--white);text-decoration:none;cursor:pointer}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:36px;align-items:center}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600;transition:color .3s;position:relative;cursor:pointer}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent);transition:width .3s}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--accent)!important;color:var(--black)!important;padding:10px 22px;font-size:11px!important;font-weight:900!important;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--accent2)!important}
+
+/* HERO */
+#hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 70% 50%,rgba(232,255,0,.06),transparent 60%),radial-gradient(ellipse 40% 50% at 20% 80%,rgba(255,60,0,.04),transparent 50%),linear-gradient(160deg,#0a0a0a,#111 50%,#0a0a0a)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black,transparent)}
+.hero-number{position:absolute;right:-20px;top:50%;transform:translateY(-50%);font-family:'Bebas Neue',sans-serif;font-size:clamp(200px,30vw,420px);color:rgba(255,255,255,.025);line-height:1;user-select:none;letter-spacing:-10px}
+.hero-content{position:relative;z-index:2;padding:0 60px;max-width:900px}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:30px;opacity:0;animation:fadeUp .8s .2s forwards}
+.hero-tag::before{content:'';display:block;width:30px;height:1px;background:var(--accent)}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(70px,12vw,160px);line-height:.9;letter-spacing:2px;opacity:0;animation:fadeUp .8s .4s forwards}
+.hero-title .accent{color:var(--accent);display:block}
+.hero-title .stroke{-webkit-text-stroke:2px var(--white);color:transparent}
+.hero-sub{font-size:14px;line-height:1.8;color:var(--muted);max-width:480px;margin:30px 0 50px;font-weight:300;opacity:0;animation:fadeUp .8s .6s forwards}
+.hero-actions{display:flex;gap:20px;align-items:center;opacity:0;animation:fadeUp .8s .8s forwards}
+.btn-primary{background:var(--accent);color:var(--black);padding:18px 48px;font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:900;text-decoration:none;clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);transition:all .3s;display:inline-block;border:none;cursor:pointer;font-family:'Montserrat',sans-serif}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-3px);box-shadow:0 20px 60px rgba(255,60,0,.3)}
+.btn-ghost{border:1px solid rgba(255,255,255,.2);color:var(--white);padding:18px 40px;font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:600;text-decoration:none;transition:all .3s;display:inline-block;background:transparent;cursor:pointer;font-family:'Montserrat',sans-serif}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{position:absolute;bottom:60px;right:60px;display:flex;gap:60px;opacity:0;animation:fadeUp .8s 1s forwards}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:48px;line-height:1}
+.stat-num span{color:var(--accent)}
+.stat-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.hero-scroll{position:absolute;bottom:60px;left:60px;display:flex;align-items:center;gap:16px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);opacity:0;animation:fadeUp .8s 1.2s forwards}
+.scroll-line{width:40px;height:1px;background:var(--muted);position:relative;overflow:hidden}
+.scroll-line::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--accent);animation:scrollAnim 2s infinite}
+
+/* MARQUEE */
+.marquee-section{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--dark);overflow:hidden;padding:20px 0}
+.marquee-track{display:flex;gap:60px;width:max-content;animation:marquee 20s linear infinite}
+.marquee-item{display:flex;align-items:center;gap:20px;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:4px;color:var(--muted);white-space:nowrap}
+.marquee-item .dot{width:6px;height:6px;background:var(--accent);border-radius:50%}
+
+/* ABOUT */
+#about{padding:140px 60px;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
+.about-img-frame{width:100%;aspect-ratio:4/5;background:var(--card);position:relative;overflow:hidden}
+.about-img-frame::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 50% 30%,rgba(232,255,0,.08),transparent 60%),linear-gradient(180deg,transparent 40%,rgba(10,10,10,.8));z-index:1}
+.about-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:120px;opacity:.15;background:linear-gradient(135deg,#1a1a1a,#222)}
+.about-visual{position:relative}
+.about-accent-line{position:absolute;top:-20px;right:-20px;width:60%;height:60%;border-top:2px solid var(--accent);border-right:2px solid var(--accent)}
+.about-badge{position:absolute;bottom:30px;right:-30px;background:var(--accent);color:var(--black);padding:20px 24px;z-index:2;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%)}
+.about-badge-num{font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:1}
+.about-badge-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+.section-label{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);font-weight:700;display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.section-label::before{content:'';width:24px;height:1px;background:var(--accent)}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,6vw,80px);line-height:.95;margin-bottom:30px}
+.section-title .italic{font-family:'Playfair Display',serif;font-style:italic;color:var(--accent)}
+.section-body{font-size:15px;line-height:1.9;color:var(--muted);font-weight:300;margin-bottom:40px}
+.feature-item{display:flex;align-items:center;gap:16px;font-size:13px;font-weight:600;letter-spacing:1px;margin-bottom:16px}
+.feature-icon{width:36px;height:36px;background:rgba(232,255,0,.08);border:1px solid rgba(232,255,0,.2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+
+/* PROGRAMS */
+#programs{padding:140px 60px}
+.section-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:70px}
+.programs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.program-card{background:var(--card);padding:50px 40px;position:relative;overflow:hidden;transition:all .4s;border:1px solid var(--border);cursor:pointer}
+.program-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--accent);transition:height .4s}
+.program-card:hover{background:#1c1c1c;transform:translateY(-8px)}
+.program-card:hover::before{height:100%}
+.program-num{font-family:'Bebas Neue',sans-serif;font-size:60px;line-height:1;color:rgba(255,255,255,.04);margin-bottom:20px}
+.program-icon{font-size:36px;margin-bottom:20px;display:block}
+.program-name{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;margin-bottom:16px}
+.program-desc{font-size:13px;line-height:1.8;color:var(--muted);font-weight:300;margin-bottom:30px}
+.program-link{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:700;border:none;background:none;cursor:pointer;font-family:'Montserrat',sans-serif;display:flex;align-items:center;gap:10px;transition:gap .3s;padding:0}
+.program-link:hover{gap:20px}
+.program-link::after{content:'→'}
+
+/* TRAINERS */
+#trainers{padding:140px 60px;background:var(--dark)}
+.trainers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:70px}
+.trainer-card{position:relative;overflow:hidden;cursor:pointer}
+.trainer-photo{aspect-ratio:3/4;background:var(--card);position:relative;overflow:hidden}
+.trainer-photo-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:80px;transition:transform .6s}
+.trainer-card:hover .trainer-photo-bg{transform:scale(1.1)}
+.trainer-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.95),transparent 50%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px}
+.trainer-name{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px}
+.trainer-specialty{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-top:4px}
+.trainer-socials{display:flex;gap:10px;margin-top:16px;opacity:0;transform:translateY(10px);transition:all .3s}
+.trainer-card:hover .trainer-socials{opacity:1;transform:translateY(0)}
+.social-btn{width:32px;height:32px;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .3s;cursor:pointer;background:none;color:var(--white)}
+.social-btn:hover{background:var(--accent);border-color:var(--accent);color:var(--black)}
+
+/* PRICING */
+#pricing{padding:140px 60px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:70px}
+.pricing-card{border:1px solid var(--border);padding:50px 40px;position:relative;transition:all .4s;background:var(--card)}
+.pricing-card.featured{background:var(--accent);border-color:var(--accent);transform:scale(1.05)}
+.pricing-card.featured *{color:var(--black)!important}
+.pricing-card.featured .price-divider{background:rgba(0,0,0,.2)!important}
+.pricing-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--accent2);color:var(--white);font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:6px 18px;font-weight:700;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);white-space:nowrap}
+.pricing-card:not(.featured):hover{border-color:var(--accent);transform:translateY(-8px)}
+.plan-name{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:4px;color:var(--muted);margin-bottom:8px}
+.price-amount{font-family:'Bebas Neue',sans-serif;font-size:72px;line-height:1;margin-bottom:4px}
+.price-period{font-size:12px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.price-divider{height:1px;background:var(--border);margin:30px 0}
+.feature-list-pricing{display:flex;flex-direction:column;gap:14px;margin-bottom:40px}
+.feature-row{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.feature-check{width:20px;height:20px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.btn-plan{display:block;width:100%;padding:16px;background:transparent;border:1px solid currentColor;font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:700;cursor:pointer;transition:all .3s;color:var(--white);font-family:'Montserrat',sans-serif}
+.pricing-card.featured .btn-plan{background:var(--black);border-color:var(--black);color:var(--white)!important}
+.btn-plan:hover{background:var(--white);color:var(--black)}
+
+/* TESTIMONIALS */
+#testimonials{padding:140px 60px;background:var(--dark);position:relative;overflow:hidden}
+.testi-bg-text{position:absolute;font-family:'Bebas Neue',sans-serif;font-size:300px;color:rgba(255,255,255,.015);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;user-select:none}
+.testimonials-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:70px;position:relative;z-index:1}
+.testi-card{background:var(--card);border:1px solid var(--border);padding:40px;position:relative}
+.testi-card:first-child{grid-row:span 2}
+.quote-mark{font-family:'Playfair Display',serif;font-size:80px;line-height:.5;color:var(--accent);opacity:.4;margin-bottom:20px}
+.testi-text{font-size:15px;line-height:1.9;color:rgba(255,255,255,.7);font-weight:300;margin-bottom:30px}
+.testi-card:first-child .testi-text{font-size:18px}
+.testi-author{display:flex;align-items:center;gap:14px}
+.author-avatar{width:44px;height:44px;background:rgba(232,255,0,.1);border:1px solid rgba(232,255,0,.3);display:flex;align-items:center;justify-content:center;font-size:18px}
+.author-name{font-size:13px;font-weight:700;letter-spacing:1px}
+.author-role{font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:2px}
+.testi-stars{color:var(--accent);font-size:12px;letter-spacing:2px}
+
+/* CTA */
+#cta{padding:120px 60px;position:relative;overflow:hidden;text-align:center}
+.cta-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(232,255,0,.07),transparent 70%),linear-gradient(135deg,#0d0d0d,#111)}
+.cta-content{position:relative;z-index:1}
+.cta-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,10vw,130px);line-height:.9;margin-bottom:30px}
+.cta-title .line2{color:var(--accent)}
+.cta-sub{font-size:15px;color:var(--muted);max-width:500px;margin:0 auto 50px;line-height:1.8;font-weight:300}
+.cta-actions{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:var(--dark);border-top:1px solid var(--border);padding:80px 60px 40px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px}
+.footer-brand p{font-size:13px;line-height:1.8;color:var(--muted);font-weight:300;margin-top:20px;max-width:280px}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:4px}
+.footer-logo span{color:var(--accent)}
+.footer-col h4{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:24px}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:12px}
+.footer-col a{text-decoration:none;color:var(--muted);font-size:13px;transition:color .3s;cursor:pointer}
+.footer-col a:hover{color:var(--white)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:30px;display:flex;justify-content:space-between;align-items:center}
+.footer-bottom p{font-size:12px;color:var(--muted)}
+.footer-socials{display:flex;gap:12px}
+.fsocial{width:38px;height:38px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .3s;color:var(--muted);text-decoration:none}
+.fsocial:hover{border-color:var(--accent);color:var(--accent)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+/* ═══════ OVERLAYS ═══════ */
+.overlay{display:none;position:fixed;inset:0;z-index:800;background:var(--black);overflow-y:auto}
+.overlay.active{display:block;animation:fadeIn .4s ease}
+
+/* Auth */
+#auth-overlay{display:none;position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.9);align-items:center;justify-content:center;padding:20px}
+#auth-overlay.active{display:flex;animation:fadeIn .3s ease}
+.auth-box{width:100%;max-width:440px}
+.auth-logo-text{font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:6px;text-align:center}
+.auth-logo-text span{color:var(--accent)}
+.auth-logo-sub{font-size:10px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;text-align:center;margin-bottom:36px}
+.auth-tabs{display:flex;margin-bottom:2px;gap:2px}
+.auth-tab{flex:1;padding:11px 0;background:var(--card);color:var(--muted);border:none;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;transition:all .2s}
+.auth-tab.active{background:var(--accent);color:var(--black)}
+.auth-card{background:var(--card);border:1px solid var(--border);padding:28px}
+.auth-hint{background:rgba(232,255,0,.08);border:1px solid rgba(232,255,0,.2);padding:10px 14px;font-size:11px;color:var(--accent);margin-bottom:14px}
+.auth-error{background:rgba(255,23,68,.12);border:1px solid rgba(255,23,68,.3);color:var(--danger);padding:10px 14px;font-size:12px;margin-bottom:14px;display:none}
+.form-group{margin-bottom:13px}
+.form-label{font-size:10px;letter-spacing:2px;color:var(--muted);margin-bottom:5px;text-transform:uppercase;display:block}
+.auth-close{position:absolute;top:20px;right:20px;background:var(--card);border:1px solid var(--border);color:var(--muted);width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;transition:all .3s;z-index:910}
+.auth-close:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Dashboard shared */
+.dash-layout{display:flex;width:100%;min-height:100vh}
+.dash-sidebar{width:220px;background:var(--dark);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;bottom:0;z-index:50;overflow-y:auto}
+.dash-main{margin-left:220px;flex:1;padding:28px;min-height:100vh}
+.dash-logo{padding:20px 18px;border-bottom:1px solid var(--border);cursor:pointer}
+.dash-logo-text{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:4px}
+.dash-logo-text span{color:var(--accent)}
+.dash-logo-sub{font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-top:2px}
+.dash-user-block{padding:18px;border-bottom:1px solid var(--border)}
+.dash-avatar{width:44px;height:44px;background:rgba(232,255,0,.15);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:8px}
+.dash-nav{flex:1;padding:12px 0}
+.dash-nav-btn{display:flex;align-items:center;gap:10px;width:100%;padding:12px 18px;background:none;border:none;border-left:3px solid transparent;color:var(--muted);cursor:pointer;font-size:11px;font-weight:600;letter-spacing:1px;font-family:'Montserrat',sans-serif;transition:all .2s}
+.dash-nav-btn:hover{color:var(--white);background:rgba(255,255,255,.02)}
+.dash-nav-btn.active{background:rgba(232,255,0,.1);border-left-color:var(--accent);color:var(--accent)}
+.dash-footer-block{padding:14px 18px;border-top:1px solid var(--border)}
+.dash-section{display:none;animation:fadeIn .3s ease}
+.dash-section.active{display:block}
+
+/* Cards & elements */
+.d-card{background:var(--card);border:1px solid var(--border);padding:22px}
+.d-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.d-stat-card{background:var(--card);border:1px solid var(--border);padding:20px}
+.d-stat-val{font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:1;color:var(--accent)}
+.d-stat-label{font-size:12px;font-weight:700;letter-spacing:1px;margin-top:4px}
+.d-stat-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.d-title{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;margin-bottom:16px}
+.d-label{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.d-label::before{content:'';width:16px;height:1px;background:var(--accent);display:inline-block}
+.d-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.d-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.d-progress{background:rgba(255,255,255,.06);height:4px;border-radius:2px;overflow:hidden}
+.d-progress-bar{height:100%;background:var(--accent);transition:width .6s ease}
+.badge{display:inline-block;padding:3px 10px;font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+.b-accent{background:rgba(232,255,0,.12);color:var(--accent);border:1px solid rgba(232,255,0,.25)}
+.b-success{background:rgba(0,230,118,.12);color:var(--success);border:1px solid rgba(0,230,118,.25)}
+.b-danger{background:rgba(255,23,68,.12);color:var(--danger);border:1px solid rgba(255,23,68,.25)}
+.b-info{background:rgba(0,176,255,.12);color:var(--info);border:1px solid rgba(0,176,255,.25)}
+.b-muted{background:rgba(136,136,136,.12);color:var(--muted);border:1px solid rgba(136,136,136,.25)}
+.b-legend{background:rgba(255,60,0,.12);color:var(--accent2);border:1px solid rgba(255,60,0,.25)}
+.d-table{width:100%;border-collapse:collapse}
+.d-table th{padding:11px 14px;text-align:left;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:700;background:var(--card2);border-bottom:1px solid var(--border)}
+.d-table td{padding:12px 14px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle}
+.d-table tr:hover td{background:rgba(255,255,255,.015)}
+.d-btn{padding:7px 16px;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;cursor:pointer;border:none;font-family:'Montserrat',sans-serif;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);transition:all .2s}
+.d-btn-primary{background:var(--accent);color:var(--black)}
+.d-btn-primary:hover{background:var(--accent2)}
+.d-btn-danger{background:var(--danger);color:var(--white)}
+.d-btn-ghost{background:transparent;border:1px solid var(--border)!important;clip-path:none;color:var(--white)}
+.d-btn-ghost:hover{border-color:var(--accent)!important;color:var(--accent)}
+.d-btn-outline{background:transparent;border:1px solid var(--accent)!important;clip-path:none;color:var(--accent)}
+.d-btn-success{background:var(--success);color:var(--black)}
+
+/* Plan highlight card in member dashboard */
+.plan-highlight{background:linear-gradient(135deg,rgba(232,255,0,.1),rgba(232,255,0,.03));border:1px solid rgba(232,255,0,.3);padding:24px;margin-bottom:24px}
+.plan-highlight-name{font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:4px;color:var(--accent);line-height:1}
+.plan-highlight-price{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--white)}
+
+/* Back to site button */
+.back-btn{display:flex;align-items:center;gap:8px;background:none;border:1px solid var(--border);color:var(--muted);padding:8px 16px;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;cursor:pointer;font-family:'Montserrat',sans-serif;transition:all .3s;margin-bottom:24px}
+.back-btn:hover{border-color:var(--accent);color:var(--accent)}
+.back-btn::before{content:'←'}
+
+/* Modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:1000;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.active{display:flex;animation:fadeIn .3s ease}
+.modal-box{background:var(--dark);border:1px solid var(--border);width:100%;max-width:520px;max-height:88vh;overflow:auto}
+.modal-header{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--border)}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px}
+.modal-close-btn{background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;line-height:1}
+.modal-close-btn:hover{color:var(--white)}
+.modal-body{padding:22px}
+
+/* Toast */
+#toast{position:fixed;bottom:20px;right:20px;z-index:9999;display:none;padding:13px 22px;font-weight:700;font-size:12px;letter-spacing:1px;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);animation:fadeIn .3s ease;font-family:'Montserrat',sans-serif}
+#toast.success{background:var(--success);color:var(--black)}
+#toast.error{background:var(--danger);color:var(--white)}
+#toast.info{background:var(--accent);color:var(--black)}
+
+/* Bar chart */
+.bar-chart{display:flex;gap:4px;align-items:flex-end;height:90px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar{width:100%;background:rgba(232,255,0,.28);border-top:2px solid rgba(232,255,0,.5)}
+.bar.current{background:rgba(232,255,0,.65);border-top-color:var(--accent)}
+.bar-label{font-size:9px;color:var(--muted)}
+
+/* Inq badge */
+.nav-badge{background:var(--accent2);color:var(--white);width:17px;height:17px;border-radius:50%;font-size:9px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;margin-left:auto}
+
+@media(max-width:900px){
+  nav{padding:18px 20px}nav.scrolled{padding:12px 20px}.nav-links{display:none}
+  .hero-content{padding:0 20px}.hero-stats{right:20px;bottom:40px;gap:30px}.hero-scroll{left:20px;bottom:40px}
+  #about{grid-template-columns:1fr;padding:80px 20px;gap:60px}.about-badge{right:0}
+  #programs,#trainers,#pricing,#testimonials,#cta{padding:80px 20px}
+  .programs-grid{grid-template-columns:1fr}.section-header{flex-direction:column;gap:20px;align-items:flex-start}
+  .trainers-grid{grid-template-columns:repeat(2,1fr)}
+  .pricing-grid{grid-template-columns:1fr}.pricing-card.featured{transform:none}
+  .testimonials-grid{grid-template-columns:1fr}.testi-card:first-child{grid-row:auto}
+  footer{padding:60px 20px 30px}.footer-top{grid-template-columns:1fr 1fr;gap:40px}
+  .dash-sidebar{width:180px}.dash-main{margin-left:180px;padding:16px}
+  .d-stat-grid{grid-template-columns:repeat(2,1fr)}.d-grid-2,.d-grid-3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div id="toast"></div>
+
+<!-- ══════════════════════════════════════
+     MAIN WEBSITE
+══════════════════════════════════════ -->
+<div id="website">
+
+<nav id="navbar">
+  <a class="nav-logo" onclick="scrollToTop()">BEING<span>FIT</span></a>
+  <div class="nav-links">
+    <a onclick="scrollTo('about')">About</a>
+    <a onclick="scrollTo('programs')">Programs</a>
+    <a onclick="scrollTo('trainers')">Trainers</a>
+    <a onclick="scrollTo('pricing')">Pricing</a>
+    <a onclick="openAuth()" class="nav-cta">Login / Join</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-number">01</div>
+  <div class="hero-content">
+    <div class="hero-tag">Premium Fitness Studio — Est. 2018</div>
+    <h1 class="hero-title">
+      <span>FORGE</span><span class="accent">YOUR</span><span class="stroke">LEGEND</span>
+    </h1>
+    <p class="hero-sub">Being Fit is not just a gym — it's a transformation sanctuary where your limits are redefined, your body is sculpted, and your mindset is forged in iron.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="openAuth('register')">Start Your Journey</button>
+      <button class="btn-ghost" onclick="scrollTo('programs')">Explore Programs</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num" id="c1">0<span>K+</span></div><div class="stat-label">Members</div></div>
+    <div class="stat"><div class="stat-num" id="c2">0<span>%</span></div><div class="stat-label">Success Rate</div></div>
+    <div class="stat"><div class="stat-num" id="c3">0<span>+</span></div><div class="stat-label">Expert Trainers</div></div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div>Scroll Down</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="dot"></span>STRENGTH TRAINING</div>
+    <div class="marquee-item"><span class="dot"></span>CARDIO BLAST</div>
+    <div class="marquee-item"><span class="dot"></span>YOGA & MINDFULNESS</div>
+    <div class="marquee-item"><span class="dot"></span>HIIT WORKOUTS</div>
+    <div class="marquee-item"><span class="dot"></span>NUTRITION COACHING</div>
+    <div class="marquee-item"><span class="dot"></span>PERSONAL TRAINING</div>
+    <div class="marquee-item"><span class="dot"></span>CROSSFIT</div>
+    <div class="marquee-item"><span class="dot"></span>PILATES</div>
+    <div class="marquee-item"><span class="dot"></span>STRENGTH TRAINING</div>
+    <div class="marquee-item"><span class="dot"></span>CARDIO BLAST</div>
+    <div class="marquee-item"><span class="dot"></span>YOGA & MINDFULNESS</div>
+    <div class="marquee-item"><span class="dot"></span>HIIT WORKOUTS</div>
+    <div class="marquee-item"><span class="dot"></span>NUTRITION COACHING</div>
+    <div class="marquee-item"><span class="dot"></span>PERSONAL TRAINING</div>
+    <div class="marquee-item"><span class="dot"></span>CROSSFIT</div>
+    <div class="marquee-item"><span class="dot"></span>PILATES</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual reveal">
+    <div class="about-accent-line"></div>
+    <div class="about-img-frame"><div class="about-img-placeholder">🏋️</div></div>
+    <div class="about-badge"><div class="about-badge-num">7+</div><div class="about-badge-label">Years of Excellence</div></div>
+  </div>
+  <div>
+    <div class="section-label reveal">About Us</div>
+    <h2 class="section-title reveal reveal-delay-1">MORE THAN<br>A <span class="italic">Gym</span></h2>
+    <p class="section-body reveal reveal-delay-2">At Being Fit, we believe every body has limitless potential. Our state-of-the-art facility combines cutting-edge equipment, world-class trainers, and a community that pushes you beyond what you thought possible.</p>
+    <div class="reveal reveal-delay-3">
+      <div class="feature-item"><div class="feature-icon">⚡</div>25,000 sq ft premium training space</div>
+      <div class="feature-item"><div class="feature-icon">🎯</div>Personalized fitness programs</div>
+      <div class="feature-item"><div class="feature-icon">🏆</div>Award-winning certified coaches</div>
+      <div class="feature-item"><div class="feature-icon">📱</div>Advanced progress tracking app</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="section-header">
+    <div>
+      <div class="section-label reveal">What We Offer</div>
+      <h2 class="section-title reveal reveal-delay-1">OUR<br>PROGRAMS</h2>
+    </div>
+    <button class="btn-ghost reveal" onclick="openAuth('register')">View All →</button>
+  </div>
+  <div class="programs-grid">
+    <div class="program-card reveal" onclick="openAuth('register')"><div class="program-num">01</div><span class="program-icon">🔥</span><h3 class="program-name">HIIT & Cardio</h3><p class="program-desc">High-intensity interval training that torches calories and supercharges your metabolism. 45-minute sessions, maximum results.</p><button class="program-link">Explore</button></div>
+    <div class="program-card reveal reveal-delay-1" onclick="openAuth('register')"><div class="program-num">02</div><span class="program-icon">💪</span><h3 class="program-name">Strength & Power</h3><p class="program-desc">Build raw strength with our progressive overload system. Olympic lifting, powerlifting, functional strength training.</p><button class="program-link">Explore</button></div>
+    <div class="program-card reveal reveal-delay-2" onclick="openAuth('register')"><div class="program-num">03</div><span class="program-icon">🧘</span><h3 class="program-name">Yoga & Mindfulness</h3><p class="program-desc">Reconnect your body and mind through transformative yoga flows, meditation, and breathwork sessions.</p><button class="program-link">Explore</button></div>
+    <div class="program-card reveal reveal-delay-1" onclick="openAuth('register')"><div class="program-num">04</div><span class="program-icon">🥊</span><h3 class="program-name">Combat Fitness</h3><p class="program-desc">Boxing, kickboxing, and MMA-inspired training that builds endurance, agility, and confidence.</p><button class="program-link">Explore</button></div>
+    <div class="program-card reveal reveal-delay-2" onclick="openAuth('register')"><div class="program-num">05</div><span class="program-icon">🏊</span><h3 class="program-name">Aqua Training</h3><p class="program-desc">Low-impact, high-reward aqua fitness classes for all levels. Perfect for recovery and conditioning.</p><button class="program-link">Explore</button></div>
+    <div class="program-card reveal reveal-delay-3" onclick="openAuth('register')"><div class="program-num">06</div><span class="program-icon">🍎</span><h3 class="program-name">Nutrition Lab</h3><p class="program-desc">Customized meal plans, macro coaching, and one-on-one nutrition consultations to fuel your transformation.</p><button class="program-link">Explore</button></div>
+  </div>
+</section>
+
+<!-- TRAINERS -->
+<section id="trainers">
+  <div class="section-label reveal">The Experts</div>
+  <h2 class="section-title reveal reveal-delay-1">MEET YOUR<br>TRAINERS</h2>
+  <div class="trainers-grid">
+    <div class="trainer-card reveal"><div class="trainer-photo"><div class="trainer-photo-bg" style="background:linear-gradient(135deg,#1a1a1a,#2a2a2a)">💪</div><div class="trainer-overlay"><div class="testi-stars">★★★★★</div><div class="trainer-name">Alex Rivera</div><div class="trainer-specialty">Strength & Conditioning</div><div class="trainer-socials"><button class="social-btn">in</button><button class="social-btn">ig</button></div></div></div></div>
+    <div class="trainer-card reveal reveal-delay-1"><div class="trainer-photo"><div class="trainer-photo-bg" style="background:linear-gradient(135deg,#1a1a14,#2a2a10)">🧘</div><div class="trainer-overlay"><div class="testi-stars">★★★★★</div><div class="trainer-name">Zara Patel</div><div class="trainer-specialty">Yoga & Mindfulness</div><div class="trainer-socials"><button class="social-btn">in</button><button class="social-btn">ig</button></div></div></div></div>
+    <div class="trainer-card reveal reveal-delay-2"><div class="trainer-photo"><div class="trainer-photo-bg" style="background:linear-gradient(135deg,#1a1014,#2a1520)">🥊</div><div class="trainer-overlay"><div class="testi-stars">★★★★★</div><div class="trainer-name">Marcus Chen</div><div class="trainer-specialty">Combat & HIIT</div><div class="trainer-socials"><button class="social-btn">in</button><button class="social-btn">ig</button></div></div></div></div>
+    <div class="trainer-card reveal reveal-delay-3"><div class="trainer-photo"><div class="trainer-photo-bg" style="background:linear-gradient(135deg,#101a1a,#152a2a)">🏃</div><div class="trainer-overlay"><div class="testi-stars">★★★★★</div><div class="trainer-name">Sofia Diaz</div><div class="trainer-specialty">Cardio & Nutrition</div><div class="trainer-socials"><button class="social-btn">in</button><button class="social-btn">ig</button></div></div></div></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-header">
+    <div>
+      <div class="section-label reveal">Membership</div>
+      <h2 class="section-title reveal reveal-delay-1">SIMPLE<br>PRICING</h2>
+    </div>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card reveal">
+      <div class="plan-name">STARTER</div><div class="price-amount">₹999</div><div class="price-period">per month</div>
+      <div class="price-divider"></div>
+      <div class="feature-list-pricing">
+        <div class="feature-row"><div class="feature-check">✓</div>Access to gym floor</div>
+        <div class="feature-row"><div class="feature-check">✓</div>2 group classes/week</div>
+        <div class="feature-row"><div class="feature-check">✓</div>Locker room access</div>
+        <div class="feature-row"><div class="feature-check" style="opacity:.3">✗</div>Personal trainer</div>
+        <div class="feature-row"><div class="feature-check" style="opacity:.3">✗</div>Nutrition plan</div>
+      </div>
+      <button class="btn-plan" onclick="openAuth('register','Starter')">Get Started</button>
+    </div>
+    <div class="pricing-card featured reveal reveal-delay-1">
+      <div class="pricing-badge">MOST POPULAR</div>
+      <div class="plan-name">ELITE</div><div class="price-amount">₹2,499</div><div class="price-period">per month</div>
+      <div class="price-divider"></div>
+      <div class="feature-list-pricing">
+        <div class="feature-row"><div class="feature-check">✓</div>Unlimited gym access</div>
+        <div class="feature-row"><div class="feature-check">✓</div>All group classes</div>
+        <div class="feature-row"><div class="feature-check">✓</div>4 PT sessions/month</div>
+        <div class="feature-row"><div class="feature-check">✓</div>Custom nutrition plan</div>
+        <div class="feature-row"><div class="feature-check">✓</div>Progress tracking app</div>
+      </div>
+      <button class="btn-plan" onclick="openAuth('register','Elite')">Get Started</button>
+    </div>
+    <div class="pricing-card reveal reveal-delay-2">
+      <div class="plan-name">LEGEND</div><div class="price-amount">₹4,999</div><div class="price-period">per month</div>
+      <div class="price-divider"></div>
+      <div class="feature-list-pricing">
+        <div class="feature-row"><div class="feature-check">✓</div>Everything in Elite</div>
+        <div class="feature-row"><div class="feature-check">✓</div>Unlimited PT sessions</div>
+        <div class="feature-row"><div class="feature-check">✓</div>Spa & recovery access</div>
+        <div class="feature-row"><div class="feature-check">✓</div>Competition coaching</div>
+        <div class="feature-row"><div class="feature-check">✓</div>VIP member lounge</div>
+      </div>
+      <button class="btn-plan" onclick="openAuth('register','Legend')">Get Started</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testi-bg-text">RESULTS</div>
+  <div class="section-label reveal">Testimonials</div>
+  <h2 class="section-title reveal reveal-delay-1" style="max-width:600px;margin-bottom:0">REAL PEOPLE,<br><span class="italic">Real</span> RESULTS</h2>
+  <div class="testimonials-grid">
+    <div class="testi-card reveal"><div class="quote-mark">"</div><p class="testi-text">Being Fit completely transformed my life. I came in 30 kg overweight, lacking energy and confidence. In just 8 months I've lost 28 kg and feel stronger than I ever have. The trainers here genuinely care about your journey and push you past every mental block.</p><div class="testi-author"><div class="author-avatar">🙎</div><div><div class="author-name">Priya Sharma</div><div class="author-role">Member since 2023</div><div class="testi-stars" style="margin-top:4px">★★★★★</div></div></div></div>
+    <div class="testi-card reveal reveal-delay-1"><div class="quote-mark">"</div><p class="testi-text">The HIIT classes here are next level. Best investment I've made in my health. The community keeps you accountable every single day.</p><div class="testi-author"><div class="author-avatar">🙍</div><div><div class="author-name">Rohit Mehta</div><div class="author-role">Member since 2024</div><div class="testi-stars" style="margin-top:4px">★★★★★</div></div></div></div>
+    <div class="testi-card reveal reveal-delay-2"><div class="quote-mark">"</div><p class="testi-text">Zara's yoga classes are pure magic. I went from chronic back pain to running a half marathon. Being Fit is truly a life changer.</p><div class="testi-author"><div class="author-avatar">🙎</div><div><div class="author-name">Ananya Patel</div><div class="author-role">Member since 2022</div><div class="testi-stars" style="margin-top:4px">★★★★★</div></div></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-content">
+    <div class="section-label reveal" style="justify-content:center">Limited Time Offer</div>
+    <h2 class="cta-title reveal reveal-delay-1">START<br><span class="line2">TODAY</span></h2>
+    <p class="cta-sub reveal reveal-delay-2">Your strongest self is waiting. Join Being Fit now and get your first month at 50% off plus a free personal training session.</p>
+    <div class="cta-actions reveal reveal-delay-3">
+      <button class="btn-primary" onclick="openAuth('register')">Claim Your Offer</button>
+      <a href="tel:+919876543210" class="btn-ghost">📞 Call Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">BEING<span>FIT</span></div>
+      <p>Your transformation begins here. State-of-the-art facilities, elite trainers, and a community that drives you forward — every single day.</p>
+    </div>
+    <div class="footer-col"><h4>Programs</h4><ul>
+      <li><a onclick="scrollTo('programs')">HIIT & Cardio</a></li>
+      <li><a onclick="scrollTo('programs')">Strength Training</a></li>
+      <li><a onclick="scrollTo('programs')">Yoga</a></li>
+      <li><a onclick="scrollTo('programs')">Combat Fitness</a></li>
+      <li><a onclick="scrollTo('programs')">Nutrition Lab</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Company</h4><ul>
+      <li><a onclick="scrollTo('about')">About Us</a></li>
+      <li><a onclick="scrollTo('trainers')">Our Team</a></li>
+      <li><a onclick="openAuth('register')">Join Now</a></li>
+      <li><a onclick="scrollTo('testimonials')">Reviews</a></li>
+      <li><a onclick="openAuth()">Member Login</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Visit Us</h4><ul>
+      <li><a>📍 Surat, Gujarat</a></li>
+      <li><a href="tel:+919876543210">📞 +91 98765 43210</a></li>
+      <li><a href="mailto:hello@beingfit.in">✉️ hello@beingfit.in</a></li>
+      <li><a>⏰ 5AM – 11PM Daily</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Being Fit. All rights reserved. Forging legends daily.</p>
+    <div class="footer-socials">
+      <a href="#" class="fsocial">ig</a><a href="#" class="fsocial">fb</a><a href="#" class="fsocial">yt</a><a href="#" class="fsocial">tw</a>
+    </div>
+  </div>
+</footer>
+</div><!-- /website -->
+
+<!-- ══════════════════════════════════════
+     AUTH OVERLAY (single login — admin detected by credentials)
+══════════════════════════════════════ -->
+<div id="auth-overlay">
+  <button class="auth-close" onclick="closeAuth()">×</button>
+  <div class="auth-box">
+    <div class="auth-logo-text">BEING<span>FIT</span></div>
+    <div class="auth-logo-sub">Premium Fitness Studio</div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Login</button>
+      <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Join Now</button>
+    </div>
+    <div class="auth-card">
+      <div class="auth-error" id="auth-error"></div>
+
+      <!-- LOGIN FORM -->
+      <div id="form-login">
+        <div class="auth-hint">💡 Member: priya@email.com / member123<br>🔑 Admin credentials give access to admin panel</div>
+        <div class="form-group"><label class="form-label">Email Address</label><input type="email" id="l-email" placeholder="your@email.com"/></div>
+        <div class="form-group"><label class="form-label">Password</label><input type="password" id="l-pass" placeholder="your password" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+        <button class="btn-primary" style="width:100%;clip-path:none;margin-top:8px" onclick="doLogin()">Sign In →</button>
+        <div style="text-align:center;margin-top:16px;font-size:12px;color:var(--muted)">No account? <button onclick="switchAuthTab('register')" style="background:none;border:none;color:var(--accent);cursor:pointer;font-weight:700;font-size:12px">Register here</button></div>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="form-register" style="display:none">
+        <div class="form-group"><label class="form-label">Full Name</label><input type="text" id="r-name" placeholder="Your full name"/></div>
+        <div class="form-group"><label class="form-label">Email</label><input type="email" id="r-email" placeholder="your@email.com"/></div>
+        <div class="form-group"><label class="form-label">Phone</label><input type="text" id="r-phone" placeholder="10-digit number"/></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div class="form-group"><label class="form-label">Plan</label><select id="r-plan"><option>Starter</option><option>Elite</option><option>Legend</option></select></div>
+          <div class="form-group"><label class="form-label">Goal</label><select id="r-goal"><option>Weight Loss</option><option>Muscle Gain</option><option>Endurance</option><option>Flexibility</option><option>General Fitness</option></select></div>
+        </div>
+        <div class="form-group"><label class="form-label">Password</label><input type="password" id="r-pass" placeholder="Create a password"/></div>
+        <button class="btn-primary" style="width:100%;clip-path:none;margin-top:8px" onclick="doRegister()">Create Account →</button>
+        <div style="text-align:center;margin-top:16px;font-size:12px;color:var(--muted)">Have an account? <button onclick="switchAuthTab('login')" style="background:none;border:none;color:var(--accent);cursor:pointer;font-weight:700;font-size:12px">Login here</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ADMIN PANEL
+══════════════════════════════════════ -->
+<div class="overlay" id="admin-overlay">
+  <div class="dash-layout">
+    <div class="dash-sidebar">
+      <div class="dash-logo" onclick="goBackToSite()" title="Back to website">
+        <div class="dash-logo-text">BEING<span>FIT</span></div>
+        <div class="dash-logo-sub">Admin Panel</div>
+      </div>
+      <div class="dash-nav">
+        <button class="dash-nav-btn active" onclick="adminNav(this,'adm-dashboard')">📊 Dashboard</button>
+        <button class="dash-nav-btn" onclick="adminNav(this,'adm-members')">👥 Members</button>
+        <button class="dash-nav-btn" onclick="adminNav(this,'adm-programs')">🏋️ Programs</button>
+        <button class="dash-nav-btn" onclick="adminNav(this,'adm-inquiries')">📬 Inquiries <span class="nav-badge" id="inq-badge" style="display:none">0</span></button>
+        <button class="dash-nav-btn" onclick="adminNav(this,'adm-settings')">⚙️ Settings</button>
+      </div>
+      <div class="dash-footer-block">
+        <div style="font-size:10px;color:var(--muted);margin-bottom:3px;letter-spacing:1px;text-transform:uppercase">Admin Account</div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:4px">Being Fit Admin</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:14px">admin@beingfit.com</div>
+        <button class="d-btn d-btn-ghost" style="width:100%;padding:9px" onclick="goBackToSite()">← Back to Website</button>
+        <button class="d-btn d-btn-danger" style="width:100%;padding:9px;margin-top:8px;clip-path:none" onclick="logoutAdmin()">Logout</button>
+      </div>
+    </div>
+    <div class="dash-main">
+
+      <!-- Dashboard -->
+      <div class="dash-section active" id="adm-dashboard">
+        <div class="d-label">Overview</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;margin-bottom:22px">DASHBOARD</div>
+        <div class="d-stat-grid">
+          <div class="d-stat-card"><div style="font-size:26px;margin-bottom:6px">👥</div><div class="d-stat-val" id="adm-total">0</div><div class="d-stat-label">Total Members</div><div class="d-stat-sub" id="adm-active-sub">0 active</div></div>
+          <div class="d-stat-card"><div style="font-size:26px;margin-bottom:6px">📬</div><div class="d-stat-val" style="color:var(--accent2)" id="adm-inq-count">0</div><div class="d-stat-label">New Inquiries</div><div class="d-stat-sub">Pending reply</div></div>
+          <div class="d-stat-card"><div style="font-size:26px;margin-bottom:6px">🏋️</div><div class="d-stat-val" style="color:var(--info)">4</div><div class="d-stat-label">Programs</div><div class="d-stat-sub">Active classes</div></div>
+          <div class="d-stat-card"><div style="font-size:26px;margin-bottom:6px">💰</div><div class="d-stat-val" style="color:var(--success)" id="adm-revenue">₹0K</div><div class="d-stat-label">Est. Revenue</div><div class="d-stat-sub">Monthly</div></div>
+        </div>
+        <div class="d-grid-2" style="gap:14px">
+          <div class="d-card"><div class="d-title">MEMBERS & PLANS</div><div id="adm-members-list"></div></div>
+          <div class="d-card"><div class="d-title">PLAN BREAKDOWN</div><div id="adm-plan-chart"></div></div>
+        </div>
+      </div>
+
+      <!-- Members -->
+      <div class="dash-section" id="adm-members">
+        <div class="d-label">Management</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;margin-bottom:16px">ALL MEMBERS</div>
+        <input id="mem-search" placeholder="🔍  Search by name or email..." style="max-width:360px;margin-bottom:16px" oninput="renderMembersTable()"/>
+        <div class="d-card" style="padding:0;overflow-x:auto">
+          <table class="d-table">
+            <thead><tr><th>Name & Email</th><th>Phone</th><th>Plan</th><th>Goal</th><th>Status</th><th>Join Date</th><th>Progress</th><th>Actions</th></tr></thead>
+            <tbody id="members-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Programs -->
+      <div class="dash-section" id="adm-programs">
+        <div class="d-label">Management</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;margin-bottom:20px">PROGRAMS</div>
+        <div class="d-grid-2" id="adm-programs-grid" style="gap:14px"></div>
+      </div>
+
+      <!-- Inquiries -->
+      <div class="dash-section" id="adm-inquiries">
+        <div class="d-label">Contact Forms</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;margin-bottom:20px">INQUIRIES</div>
+        <div id="inquiries-list"></div>
+      </div>
+
+      <!-- Settings -->
+      <div class="dash-section" id="adm-settings">
+        <div class="d-label">Configuration</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;margin-bottom:20px">SETTINGS</div>
+        <div class="d-grid-2" style="gap:14px">
+          <div class="d-card">
+            <div class="d-title">GYM DETAILS</div>
+            <div class="form-group"><label class="form-label">Gym Name</label><input value="Being Fit"/></div>
+            <div class="form-group"><label class="form-label">Location</label><input value="Surat, Gujarat"/></div>
+            <div class="form-group"><label class="form-label">Phone</label><input value="+91 98765 43210"/></div>
+            <div class="form-group"><label class="form-label">Email</label><input value="hello@beingfit.in"/></div>
+            <div class="form-group"><label class="form-label">Opening Hours</label><input value="5AM – 11PM Daily"/></div>
+            <button class="d-btn d-btn-primary" style="width:100%;padding:11px" onclick="showToast('Settings saved!','success')">Save Changes</button>
+          </div>
+          <div class="d-card">
+            <div class="d-title">ADMIN CREDENTIALS</div>
+            <div style="background:rgba(232,255,0,.08);border:1px solid rgba(232,255,0,.2);padding:16px;margin-bottom:16px">
+              <div style="font-size:11px;color:var(--muted);margin-bottom:4px">Current Admin Login</div>
+              <div style="font-size:13px;font-weight:700">admin@beingfit.com</div>
+              <div style="font-size:13px;color:var(--accent)">admin123</div>
+            </div>
+            <div class="form-group"><label class="form-label">New Admin Email</label><input type="email" id="new-admin-email" placeholder="admin@beingfit.com"/></div>
+            <div class="form-group"><label class="form-label">New Admin Password</label><input type="password" id="new-admin-pass" placeholder="New password"/></div>
+            <button class="d-btn d-btn-primary" style="width:100%;padding:11px" onclick="updateAdminCreds()">Update Credentials</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MEMBER DASHBOARD
+══════════════════════════════════════ -->
+<div class="overlay" id="member-overlay">
+  <div class="dash-layout">
+    <div class="dash-sidebar">
+      <div class="dash-logo" onclick="goBackToSite()" title="Click to go back to website">
+        <div class="dash-logo-text">BEING<span>FIT</span></div>
+        <div class="dash-logo-sub">Member Portal</div>
+      </div>
+      <div class="dash-user-block">
+        <div class="dash-avatar">🙍</div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:3px" id="mem-sidebar-name">—</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" id="mem-sidebar-email">—</div>
+        <span class="badge b-accent" id="mem-sidebar-plan">Starter</span>
+      </div>
+      <div class="dash-nav">
+        <button class="dash-nav-btn active" onclick="memberNav(this,'mem-home')">🏠 Dashboard</button>
+        <button class="dash-nav-btn" onclick="memberNav(this,'mem-myplan')">🏆 My Plan</button>
+        <button class="dash-nav-btn" onclick="memberNav(this,'mem-programs')">🏋️ Programs</button>
+        <button class="dash-nav-btn" onclick="memberNav(this,'mem-progress')">📈 Progress</button>
+        <button class="dash-nav-btn" onclick="memberNav(this,'mem-contact')">📬 Contact Us</button>
+      </div>
+      <div class="dash-footer-block">
+        <button class="d-btn d-btn-ghost" style="width:100%;padding:9px;margin-bottom:8px" onclick="goBackToSite()">← Back to Website</button>
+        <button class="d-btn d-btn-danger" style="width:100%;padding:9px;clip-path:none" onclick="logoutMember()">Logout</button>
+      </div>
+    </div>
+    <div class="dash-main">
+
+      <!-- Home -->
+      <div class="dash-section active" id="mem-home">
+        <div class="d-label">Welcome back</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;margin-bottom:22px" id="mem-greeting">HEY MEMBER!</div>
+        <div class="d-stat-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="d-stat-card"><div style="font-size:26px;margin-bottom:6px">🏆</div><div class="d-stat-val" id="mem-plan-stat">Starter</div><div class="d-stat-label">Active Plan</div><div class="d-stat-sub">Your membership</div></div>
+          <div class="d-stat-card"><div style="font-size:26px;margin-bottom:6px">💰</div><div class="d-stat-val" style="color:var(--info)" id="mem-fee-stat">₹999</div><div class="d-stat-label">Monthly Fee</div><div class="d-stat-sub">Next billing in 30 days</div></div>
+          <div class="d-stat-card"><div style="font-size:26px;margin-bottom:6px">🔥</div><div class="d-stat-val" style="color:var(--accent2)">14</div><div class="d-stat-label">Workouts</div><div class="d-stat-sub">This month</div></div>
+        </div>
+        <div class="d-grid-2" style="gap:14px">
+          <div class="d-card">
+            <div class="d-title">MY FITNESS PROGRESS</div>
+            <div style="margin-bottom:16px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;font-weight:600">Overall Goal</span><span style="font-size:13px;color:var(--accent)" id="mem-prog-pct">0%</span></div>
+              <div class="d-progress"><div class="d-progress-bar" id="mem-prog-bar" style="width:0%"></div></div>
+            </div>
+            <div id="mem-metrics-home"></div>
+          </div>
+          <div class="d-card">
+            <div class="d-title">THIS WEEK</div>
+            <div id="mem-week-home"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Plan -->
+      <div class="dash-section" id="mem-myplan">
+        <div class="d-label">Your Membership</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;margin-bottom:22px">MY PLAN</div>
+        <div id="mem-plan-detail"></div>
+      </div>
+
+      <!-- Programs -->
+      <div class="dash-section" id="mem-programs">
+        <div class="d-label">Available Classes</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;margin-bottom:20px">PROGRAMS</div>
+        <div class="d-grid-2" id="mem-programs-grid" style="gap:14px"></div>
+      </div>
+
+      <!-- Progress -->
+      <div class="dash-section" id="mem-progress">
+        <div class="d-label">Fitness Journey</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;margin-bottom:20px">MY PROGRESS</div>
+        <div class="d-grid-2" style="gap:14px;margin-bottom:14px">
+          <div class="d-card"><div class="d-title">BODY METRICS</div><div id="body-metrics"></div></div>
+          <div class="d-card"><div class="d-title">ACHIEVEMENTS</div><div id="achievements"></div></div>
+        </div>
+        <div class="d-card"><div class="d-title">MONTHLY ACTIVITY</div><div class="bar-chart" id="activity-chart"></div></div>
+      </div>
+
+      <!-- Contact -->
+      <div class="dash-section" id="mem-contact">
+        <div class="d-label">Get in Touch</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;margin-bottom:20px">CONTACT US</div>
+        <div class="d-grid-2" style="gap:14px">
+          <div class="d-card">
+            <div class="d-title">SEND A MESSAGE</div>
+            <div class="form-group"><label class="form-label">Your Name</label><input type="text" id="c-name"/></div>
+            <div class="form-group"><label class="form-label">Email</label><input type="email" id="c-email"/></div>
+            <div class="form-group"><label class="form-label">Phone</label><input type="text" id="c-phone"/></div>
+            <div class="form-group"><label class="form-label">Message</label><textarea id="c-msg" rows="5" placeholder="How can we help?" style="resize:vertical"></textarea></div>
+            <button class="d-btn d-btn-primary" style="width:100%;padding:12px" onclick="submitInquiry()">Send Message →</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="d-card">
+              <div class="d-title">GYM INFO</div>
+              <div style="display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)"><span style="font-size:16px">📍</span><div><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px">Location</div><div style="font-size:13px;font-weight:600">Surat, Gujarat, India</div></div></div>
+              <div style="display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)"><span style="font-size:16px">📞</span><div><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px">Phone</div><div style="font-size:13px;font-weight:600">+91 98765 43210</div></div></div>
+              <div style="display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)"><span style="font-size:16px">✉️</span><div><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px">Email</div><div style="font-size:13px;font-weight:600">hello@beingfit.in</div></div></div>
+              <div style="display:flex;gap:12px;padding:11px 0"><span style="font-size:16px">⏰</span><div><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px">Hours</div><div style="font-size:13px;font-weight:600">Mon–Sun: 5AM–11PM</div></div></div>
+            </div>
+            <div class="d-card" style="background:rgba(232,255,0,.05);border-color:rgba(232,255,0,.2)">
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--accent);letter-spacing:2px;margin-bottom:10px">NEED HELP NOW?</div>
+              <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px">Our trainers are available during gym hours. Visit the front desk or call us directly.</div>
+              <a href="tel:+919876543210" class="d-btn d-btn-outline" style="padding:10px 20px;text-decoration:none;display:inline-block">📞 Call Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Edit Member Modal -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">EDIT MEMBER</div>
+      <button class="modal-close-btn" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-id"/>
+      <div class="form-group"><label class="form-label">Full Name</label><input type="text" id="edit-name"/></div>
+      <div class="form-group"><label class="form-label">Email</label><input type="email" id="edit-email"/></div>
+      <div class="form-group"><label class="form-label">Phone</label><input type="text" id="edit-phone"/></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="form-group"><label class="form-label">Plan</label><select id="edit-plan"><option>Starter</option><option>Elite</option><option>Legend</option></select></div>
+        <div class="form-group"><label class="form-label">Status</label><select id="edit-status"><option>active</option><option>inactive</option></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">Progress: <span id="edit-prog-val">0</span>%</label><input type="range" id="edit-progress" min="0" max="100" style="padding:0;border:none;background:none;accent-color:var(--accent)" oninput="document.getElementById('edit-prog-val').textContent=this.value"/></div>
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <button class="d-btn d-btn-primary" style="padding:11px 22px" onclick="saveEditMember()">Save Changes</button>
+        <button class="d-btn d-btn-ghost" style="padding:11px 22px" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════
+// DATA
+// ══════════════════════════════════════
+let ADMIN = { email: 'admin@beingfit.com', password: 'admin123' };
+
+const DB = {
+  members: [
+    {id:'m1',name:'Priya Sharma',email:'priya@email.com',phone:'9876543210',plan:'Elite',joinDate:'2024-01-15',status:'active',goal:'Weight Loss',progress:78,password:'member123'},
+    {id:'m2',name:'Rohit Mehta',email:'rohit@email.com',phone:'9876543211',plan:'Starter',joinDate:'2024-03-20',status:'active',goal:'Muscle Gain',progress:55,password:'member123'},
+    {id:'m3',name:'Ananya Patel',email:'ananya@email.com',phone:'9876543212',plan:'Legend',joinDate:'2023-11-05',status:'active',goal:'Endurance',progress:92,password:'member123'},
+    {id:'m4',name:'Vikram Singh',email:'vikram@email.com',phone:'9876543213',plan:'Elite',joinDate:'2024-06-01',status:'inactive',goal:'Flexibility',progress:30,password:'member123'},
+  ],
+  inquiries: [
+    {id:'i1',name:'Arjun Kapoor',email:'arjun@email.com',phone:'9123456780',message:'Interested in the Elite plan. Can I book a free trial?',date:'2025-03-04',status:'new'},
+    {id:'i2',name:'Sneha Rao',email:'sneha@email.com',phone:'9123456781',message:'Do you offer student discounts on memberships?',date:'2025-03-03',status:'replied'},
+  ],
+  programs: [
+    {id:'p1',name:'HIIT & Cardio',icon:'🔥',desc:'High-intensity interval training that torches calories and supercharges metabolism.',schedule:'Mon/Wed/Fri 6AM',trainer:'Marcus Chen',capacity:20,enrolled:17},
+    {id:'p2',name:'Strength & Power',icon:'💪',desc:'Build raw strength with our progressive overload system. Olympic lifting and powerlifting.',schedule:'Tue/Thu/Sat 7AM',trainer:'Alex Rivera',capacity:15,enrolled:12},
+    {id:'p3',name:'Yoga & Mindfulness',icon:'🧘',desc:'Reconnect body and mind through transformative yoga flows and meditation.',schedule:'Daily 8AM',trainer:'Zara Patel',capacity:25,enrolled:20},
+    {id:'p4',name:'Combat Fitness',icon:'🥊',desc:'Boxing and MMA-inspired training for endurance, agility and confidence.',schedule:'Mon/Wed/Fri 7PM',trainer:'Marcus Chen',capacity:18,enrolled:14},
+  ]
+};
+
+const PLAN_FEATURES = {
+  Starter: ['Access to gym floor','2 group classes/week','Locker room access'],
+  Elite: ['Unlimited gym access','All group classes','4 PT sessions/month','Custom nutrition plan','Progress tracking app'],
+  Legend: ['Everything in Elite','Unlimited PT sessions','Spa & recovery access','Competition coaching','VIP member lounge']
+};
+const PLAN_PRICE = { Starter: 999, Elite: 2499, Legend: 4999 };
+
+let currentUser = null;
+
+// ══════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════
+let toastT;
+function showToast(msg, type='info') {
+  const t = document.getElementById('toast');
+  t.textContent = (type==='success'?'✓ ':type==='error'?'✗ ':'● ') + msg;
+  t.className = type; t.style.display = 'block';
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.style.display='none', 3000);
+}
+
+// ══════════════════════════════════════
+// CURSOR
+// ══════════════════════════════════════
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+(function animC(){ cur.style.left=mx+'px'; cur.style.top=my+'px'; rx+=(mx-rx)*.12; ry+=(my-ry)*.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animC); })();
+
+// ══════════════════════════════════════
+// NAV SCROLL
+// ══════════════════════════════════════
+window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', scrollY > 60));
+
+// ══════════════════════════════════════
+// SMOOTH SCROLL HELPERS
+// ══════════════════════════════════════
+function scrollTo(id) { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); }
+function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+// ══════════════════════════════════════
+// REVEAL
+// ══════════════════════════════════════
+const revObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: .1 });
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+// ══════════════════════════════════════
+// COUNTERS
+// ══════════════════════════════════════
+function animCount(el, target, suffix) {
+  let s=0; const dur=2000;
+  (function step(ts){ if(!s) s=ts; const p=Math.min((ts-s)/dur,1); el.innerHTML=Math.floor(p*target)+'<span>'+suffix+'</span>'; if(p<1) requestAnimationFrame(step); else el.innerHTML=target+'<span>'+suffix+'</span>'; })(performance.now());
+}
+const cObs = new IntersectionObserver(es => { es.forEach(e => { if(e.isIntersecting){ animCount(document.getElementById('c1'),12,'K+'); animCount(document.getElementById('c2'),98,'%'); animCount(document.getElementById('c3'),50,'+'); cObs.disconnect(); } }); }, {threshold:.5});
+const hs = document.querySelector('.hero-stats');
+if (hs) cObs.observe(hs);
+
+// ══════════════════════════════════════
+// AUTH  — single login, admin detected by credentials
+// ══════════════════════════════════════
+function openAuth(tab, plan) {
+  document.getElementById('auth-overlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+  switchAuthTab(tab === 'register' ? 'register' : 'login');
+  if (plan) document.getElementById('r-plan').value = plan;
+  document.getElementById('auth-error').style.display = 'none';
+}
+function closeAuth() {
+  document.getElementById('auth-overlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+function switchAuthTab(tab) {
+  document.getElementById('tab-login').classList.toggle('active', tab==='login');
+  document.getElementById('tab-register').classList.toggle('active', tab==='register');
+  document.getElementById('form-login').style.display = tab==='login' ? 'block' : 'none';
+  document.getElementById('form-register').style.display = tab==='register' ? 'block' : 'none';
+  document.getElementById('auth-error').style.display = 'none';
+}
+function showAuthError(msg) {
+  const e = document.getElementById('auth-error');
+  e.textContent = msg; e.style.display = 'block';
+}
+
+function doLogin() {
+  const email = document.getElementById('l-email').value.trim();
+  const pass  = document.getElementById('l-pass').value;
+  if (!email || !pass) { showAuthError('Please enter email and password.'); return; }
+
+  // ── Check admin first ──
+  if (email === ADMIN.email && pass === ADMIN.password) {
+    closeAuth();
+    openAdminPanel();
+    return;
+  }
+
+  // ── Check members ──
+  const found = DB.members.find(m => m.email === email && m.password === pass);
+  if (found) {
+    currentUser = found;
+    closeAuth();
+    openMemberDashboard(found);
+  } else {
+    showAuthError('Invalid email or password. Please try again or register.');
+  }
+}
+
+function doRegister() {
+  const name  = document.getElementById('r-name').value.trim();
+  const email = document.getElementById('r-email').value.trim();
+  const phone = document.getElementById('r-phone').value.trim();
+  const plan  = document.getElementById('r-plan').value;
+  const goal  = document.getElementById('r-goal').value;
+  const pass  = document.getElementById('r-pass').value;
+  if (!name || !email || !pass) { showAuthError('Please fill all required fields.'); return; }
+  if (DB.members.find(m => m.email === email)) { showAuthError('Email already registered. Please login.'); return; }
+  const m = { id:'m'+Date.now(), name, email, phone, plan, goal, password:pass, joinDate:new Date().toISOString().split('T')[0], status:'active', progress:0 };
+  DB.members.push(m);
+  currentUser = m;
+  closeAuth();
+  openMemberDashboard(m);
+  showToast('Welcome to Being Fit, '+name+'! 🎉','success');
+}
+
+// ══════════════════════════════════════
+// BACK TO SITE
+// ══════════════════════════════════════
+function goBackToSite() {
+  document.getElementById('admin-overlay').classList.remove('active');
+  document.getElementById('member-overlay').classList.remove('active');
+  document.body.style.overflow = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ══════════════════════════════════════
+// ADMIN PANEL
+// ══════════════════════════════════════
+function openAdminPanel() {
+  document.getElementById('admin-overlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+  renderAdminDashboard();
+  renderMembersTable();
+  renderAdminPrograms();
+  renderInquiries();
+}
+function logoutAdmin() {
+  document.getElementById('admin-overlay').classList.remove('active');
+  document.body.style.overflow = '';
+  showToast('Logged out successfully','info');
+}
+function adminNav(btn, sec) {
+  document.querySelectorAll('#admin-overlay .dash-nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#admin-overlay .dash-section').forEach(s => s.classList.remove('active'));
+  document.getElementById(sec).classList.add('active');
+  if (sec === 'adm-dashboard') renderAdminDashboard();
+  if (sec === 'adm-members')   renderMembersTable();
+  if (sec === 'adm-programs')  renderAdminPrograms();
+  if (sec === 'adm-inquiries') renderInquiries();
+}
+
+function planBadge(p) { return p==='Legend'?'b-legend':p==='Elite'?'b-accent':'b-info'; }
+function statusBadge(s) { return s==='active'?'b-success':'b-muted'; }
+
+function renderAdminDashboard() {
+  const total  = DB.members.length;
+  const active = DB.members.filter(m => m.status==='active').length;
+  const newInq = DB.inquiries.filter(i => i.status==='new').length;
+  const rev    = DB.members.reduce((s,m) => s + PLAN_PRICE[m.plan], 0);
+
+  document.getElementById('adm-total').textContent = total;
+  document.getElementById('adm-active-sub').textContent = active + ' active';
+  document.getElementById('adm-inq-count').textContent = newInq;
+  document.getElementById('adm-revenue').textContent = '₹' + (rev/1000).toFixed(1) + 'K';
+
+  const badge = document.getElementById('inq-badge');
+  badge.textContent = newInq; badge.style.display = newInq > 0 ? 'inline-flex' : 'none';
+
+  // Members list with plan shown prominently
+  document.getElementById('adm-members-list').innerHTML = DB.members.slice(0,6).map(m => `
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)">
+      <div style="width:36px;height:36px;background:rgba(232,255,0,.12);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🙍</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m.name}</div>
+        <div style="font-size:11px;color:var(--muted)">${m.email}</div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <span class="badge ${planBadge(m.plan)}">${m.plan}</span>
+        <div style="font-size:10px;color:var(--muted);margin-top:3px">₹${PLAN_PRICE[m.plan]}/mo</div>
+      </div>
+    </div>`).join('');
+
+  // Plan breakdown chart
+  document.getElementById('adm-plan-chart').innerHTML = ['Starter','Elite','Legend'].map(plan => {
+    const cnt = DB.members.filter(m => m.plan === plan).length;
+    const pct = total ? Math.round((cnt/total)*100) : 0;
+    const col = plan==='Legend'?'var(--accent2)':plan==='Elite'?'var(--accent)':'var(--info)';
+    return `<div style="margin-bottom:18px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+        <span style="font-size:12px;font-weight:700">${plan}</span>
+        <span style="font-size:11px;color:${col}">${cnt} members (${pct}%)</span>
+      </div>
+      <div class="d-progress"><div class="d-progress-bar" style="width:${pct}%;background:${col}"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function renderMembersTable() {
+  const q = (document.getElementById('mem-search').value||'').toLowerCase();
+  const filtered = DB.members.filter(m => m.name.toLowerCase().includes(q) || m.email.toLowerCase().includes(q));
+  document.getElementById('members-tbody').innerHTML = filtered.length ? filtered.map(m => `
+    <tr>
+      <td><div style="font-weight:700">${m.name}</div><div style="font-size:11px;color:var(--muted)">${m.email}</div></td>
+      <td style="font-size:12px;color:var(--muted)">${m.phone||'—'}</td>
+      <td><span class="badge ${planBadge(m.plan)}">${m.plan}</span><div style="font-size:10px;color:var(--muted);margin-top:2px">₹${PLAN_PRICE[m.plan]}/mo</div></td>
+      <td style="font-size:12px;color:var(--muted)">${m.goal}</td>
+      <td><span class="badge ${statusBadge(m.status)}">${m.status}</span></td>
+      <td style="font-size:12px;color:var(--muted)">${m.joinDate}</td>
+      <td style="width:110px">
+        <div class="d-progress"><div class="d-progress-bar" style="width:${m.progress}%"></div></div>
+        <div style="font-size:10px;color:var(--muted);margin-top:3px">${m.progress}%</div>
+      </td>
+      <td><div style="display:flex;gap:6px">
+        <button class="d-btn d-btn-outline" style="padding:5px 12px;font-size:9px" onclick="openEditModal('${m.id}')">Edit</button>
+        <button class="d-btn d-btn-danger" style="padding:5px 12px;font-size:9px" onclick="deleteMember('${m.id}')">Del</button>
+      </div></td>
+    </tr>`).join('')
+    : '<tr><td colspan="8" style="text-align:center;padding:36px;color:var(--muted)">No members found.</td></tr>';
+}
+
+function deleteMember(id) {
+  if (!confirm('Delete this member permanently?')) return;
+  DB.members = DB.members.filter(m => m.id !== id);
+  renderMembersTable(); renderAdminDashboard();
+  showToast('Member deleted','success');
+}
+function openEditModal(id) {
+  const m = DB.members.find(x => x.id === id); if (!m) return;
+  document.getElementById('edit-id').value = m.id;
+  document.getElementById('edit-name').value = m.name;
+  document.getElementById('edit-email').value = m.email;
+  document.getElementById('edit-phone').value = m.phone||'';
+  document.getElementById('edit-plan').value = m.plan;
+  document.getElementById('edit-status').value = m.status;
+  document.getElementById('edit-progress').value = m.progress||0;
+  document.getElementById('edit-prog-val').textContent = m.progress||0;
+  document.getElementById('edit-modal').classList.add('active');
+}
+function closeModal() { document.getElementById('edit-modal').classList.remove('active'); }
+function saveEditMember() {
+  const id = document.getElementById('edit-id').value;
+  const m = DB.members.find(x => x.id === id); if (!m) return;
+  m.name = document.getElementById('edit-name').value;
+  m.email = document.getElementById('edit-email').value;
+  m.phone = document.getElementById('edit-phone').value;
+  m.plan = document.getElementById('edit-plan').value;
+  m.status = document.getElementById('edit-status').value;
+  m.progress = parseInt(document.getElementById('edit-progress').value);
+  closeModal(); renderMembersTable(); renderAdminDashboard();
+  showToast('Member updated successfully!','success');
+}
+function renderAdminPrograms() {
+  document.getElementById('adm-programs-grid').innerHTML = DB.programs.map(p => {
+    const pct = Math.round((p.enrolled/p.capacity)*100);
+    const col = p.enrolled >= p.capacity ? 'var(--danger)' : 'var(--success)';
+    return `<div class="d-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div style="font-size:32px">${p.icon}</div>
+          <div><div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px">${p.name}</div><div style="font-size:11px;color:var(--muted)">${p.trainer}</div></div>
+        </div>
+        <span class="badge" style="background:${p.enrolled>=p.capacity?'rgba(255,23,68,.12)':'rgba(0,230,118,.12)'};color:${col};border:1px solid ${col}44">${p.enrolled}/${p.capacity}</span>
+      </div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:10px">${p.desc}</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:12px">🕐 ${p.schedule}</div>
+      <div class="d-progress"><div class="d-progress-bar" style="width:${pct}%;background:${col}"></div></div>
+      <div style="font-size:10px;color:var(--muted);margin-top:4px">${pct}% capacity used</div>
+    </div>`;
+  }).join('');
+}
+function renderInquiries() {
+  if (!DB.inquiries.length) { document.getElementById('inquiries-list').innerHTML='<div style="padding:40px;text-align:center;color:var(--muted)">No inquiries yet.</div>'; return; }
+  document.getElementById('inquiries-list').innerHTML = DB.inquiries.map(inq => {
+    const isNew = inq.status === 'new';
+    return `<div class="d-card" style="margin-bottom:14px;border-left:3px solid ${isNew?'var(--accent2)':'var(--border)'}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+        <div><div style="font-weight:700;font-size:14px;margin-bottom:3px">${inq.name}</div><div style="font-size:12px;color:var(--muted)">${inq.email} · ${inq.phone}</div></div>
+        <div style="display:flex;gap:8px;align-items:center"><span class="badge ${isNew?'b-legend':'b-success'}">${inq.status}</span><span style="font-size:11px;color:var(--muted)">${inq.date}</span></div>
+      </div>
+      <div style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.7;background:var(--card2);padding:11px 14px;margin-bottom:12px;border-left:2px solid var(--border)">"${inq.message}"</div>
+      <div style="display:flex;gap:8px">
+        ${isNew?`<button class="d-btn d-btn-success" style="padding:7px 14px;font-size:9px" onclick="replyInq('${inq.id}')">Mark Replied</button>`:''}
+        <button class="d-btn d-btn-danger" style="padding:7px 14px;font-size:9px" onclick="deleteInq('${inq.id}')">Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function replyInq(id) { const i=DB.inquiries.find(x=>x.id===id); if(i){i.status='replied';renderInquiries();renderAdminDashboard();showToast('Marked as replied','success');} }
+function deleteInq(id) { DB.inquiries=DB.inquiries.filter(i=>i.id!==id); renderInquiries(); renderAdminDashboard(); showToast('Deleted','success'); }
+function updateAdminCreds() {
+  const e=document.getElementById('new-admin-email').value.trim();
+  const p=document.getElementById('new-admin-pass').value;
+  if(!e||!p){showToast('Fill both fields','error');return;}
+  ADMIN.email=e; ADMIN.password=p;
+  showToast('Admin credentials updated!','success');
+}
+
+// ══════════════════════════════════════
+// MEMBER DASHBOARD
+// ══════════════════════════════════════
+function openMemberDashboard(user) {
+  document.getElementById('member-overlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+
+  // Sidebar
+  document.getElementById('mem-sidebar-name').textContent  = user.name;
+  document.getElementById('mem-sidebar-email').textContent = user.email;
+  document.getElementById('mem-sidebar-plan').textContent  = user.plan;
+
+  // Home section
+  document.getElementById('mem-greeting').textContent = 'HEY, ' + user.name.split(' ')[0].toUpperCase() + '!';
+  document.getElementById('mem-plan-stat').textContent = user.plan;
+  document.getElementById('mem-fee-stat').textContent  = '₹' + PLAN_PRICE[user.plan];
+  document.getElementById('mem-prog-pct').textContent  = (user.progress||0) + '%';
+  document.getElementById('mem-prog-bar').style.width  = (user.progress||0) + '%';
+
+  // Metrics
+  const metrics = [['Cardio',72,'var(--success)'],['Strength',60,'var(--accent)'],['Flexibility',45,'var(--accent2)'],['Nutrition',80,'var(--success)']];
+  document.getElementById('mem-metrics-home').innerHTML = metrics.map(([l,v,c]) => `
+    <div style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-size:12px">${l}</span><span style="font-size:11px;color:var(--muted)">${v}%</span></div>
+      <div class="d-progress"><div class="d-progress-bar" style="width:${v}%;background:${c}"></div></div>
+    </div>`).join('');
+
+  // Week
+  const week = [{d:'Mon',done:true,l:'HIIT'},{d:'Tue',done:true,l:'Strength'},{d:'Wed',done:true,l:'Rest'},{d:'Thu',done:false,l:'Yoga'},{d:'Fri',done:false,l:'Combat'},{d:'Sat',done:false,l:'Cardio'},{d:'Sun',done:false,l:'Rest'}];
+  document.getElementById('mem-week-home').innerHTML = week.map(w => `
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+      <div style="width:30px;height:30px;background:${w.done?'rgba(0,230,118,.12)':'var(--card2)'};border:1px solid ${w.done?'var(--success)':'var(--border)'};display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:${w.done?'var(--success)':'var(--muted)'};flex-shrink:0">${w.d}</div>
+      <span style="font-size:12px;color:${w.done?'var(--white)':'var(--muted)'}">${w.l}</span>
+      ${w.done?'<span style="margin-left:auto;color:var(--success)">✓</span>':''}
+    </div>`).join('');
+
+  // My Plan section — show purchased plan with features
+  const planCol = user.plan==='Legend'?'var(--accent2)':user.plan==='Elite'?'var(--accent)':'var(--info)';
+  const features = PLAN_FEATURES[user.plan] || [];
+  document.getElementById('mem-plan-detail').innerHTML = `
+    <div class="plan-highlight">
+      <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:8px">YOUR ACTIVE PLAN</div>
+      <div class="plan-highlight-name" style="color:${planCol}">${user.plan.toUpperCase()}</div>
+      <div class="plan-highlight-price">₹${PLAN_PRICE[user.plan]} <span style="font-size:14px;color:var(--muted);font-family:'Montserrat',sans-serif;font-weight:400">/ month</span></div>
+      <div style="margin-top:16px;font-size:11px;color:var(--muted)">Member since ${user.joinDate} · Status: <span style="color:var(--success)">${user.status}</span></div>
+    </div>
+    <div class="d-grid-2" style="gap:14px;margin-bottom:14px">
+      <div class="d-card">
+        <div class="d-title">PLAN FEATURES</div>
+        ${features.map(f=>`<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)"><div style="width:22px;height:22px;background:rgba(232,255,0,.12);border:1px solid rgba(232,255,0,.3);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--accent);flex-shrink:0">✓</div><span style="font-size:13px">${f}</span></div>`).join('')}
+      </div>
+      <div class="d-card">
+        <div class="d-title">ALL PLANS COMPARISON</div>
+        ${['Starter','Elite','Legend'].map(p=>`
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);${p===user.plan?'background:rgba(232,255,0,.04);margin:0 -22px;padding:12px 22px;':''}">
+            <div>
+              <div style="font-size:12px;font-weight:700;color:${p===user.plan?planCol:'var(--white)'}">${p} ${p===user.plan?'← YOUR PLAN':''}</div>
+              <div style="font-size:10px;color:var(--muted)">${PLAN_FEATURES[p].length} features included</div>
+            </div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:${p===user.plan?planCol:'var(--muted)'}">₹${PLAN_PRICE[p]}</div>
+          </div>`).join('')}
+        <div style="margin-top:16px">
+          <button class="d-btn d-btn-primary" style="width:100%;padding:11px" onclick="memberNav(document.querySelector('#member-overlay .dash-nav-btn:nth-child(5)'),'mem-contact');showToast('Contact us to upgrade your plan!','info')">Upgrade Plan →</button>
+        </div>
+      </div>
+    </div>`;
+
+  // Programs
+  document.getElementById('mem-programs-grid').innerHTML = DB.programs.map(p => {
+    const pct = Math.round((p.enrolled/p.capacity)*100);
+    const full = p.enrolled >= p.capacity;
+    return `<div class="d-card">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">
+        <div style="font-size:32px">${p.icon}</div>
+        <div><div style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px">${p.name}</div><div style="font-size:11px;color:var(--muted)">${p.trainer}</div></div>
+      </div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:10px">${p.desc}</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px">🕐 ${p.schedule}</div>
+      <div class="d-progress" style="margin-bottom:4px"><div class="d-progress-bar" style="width:${pct}%;background:${full?'var(--danger)':'var(--success)'}"></div></div>
+      <div style="font-size:10px;color:var(--muted);margin-bottom:12px">${p.enrolled}/${p.capacity} spots filled</div>
+      <button class="d-btn ${full?'d-btn-ghost':'d-btn-primary'}" style="padding:9px 18px" ${full?'disabled':''} onclick="${full?'':'showToast(\"Enrolled in '+p.name+'!\",\"success\")'}">
+        ${full?'Class Full':'Enroll Now'}
+      </button>
+    </div>`;
+  }).join('');
+
+  // Body metrics
+  document.getElementById('body-metrics').innerHTML = [['Weight','72 kg','↓ 5 kg this month','var(--success)'],['Body Fat','18%','↓ 2% this month','var(--success)'],['Muscle Mass','58 kg','↑ 2 kg this month','var(--accent)'],['BMI','22.4','Healthy range','var(--info)']].map(([l,v,c,col]) => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border)">
+      <span style="font-size:13px;color:var(--muted)">${l}</span>
+      <div style="text-align:right"><div style="font-family:'Bebas Neue',sans-serif;font-size:20px;line-height:1">${v}</div><div style="font-size:10px;color:${col}">${c}</div></div>
+    </div>`).join('');
+
+  // Achievements
+  document.getElementById('achievements').innerHTML = [{i:'🥇',l:'First Week Complete',e:true},{i:'🔥',l:'10 Workouts Badge',e:true},{i:'💪',l:'Strength Milestone',e:true},{i:'🏃',l:'5K Runner',e:false},{i:'🏆',l:'30-Day Streak',e:false}].map(a => `
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);opacity:${a.e?1:.35}">
+      <div style="width:36px;height:36px;background:${a.e?'rgba(232,255,0,.12)':'var(--card2)'};border:1px solid ${a.e?'var(--accent)':'var(--border)'};display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">${a.i}</div>
+      <span style="font-size:12px;font-weight:${a.e?700:400}">${a.l}</span>
+      ${a.e?'<span style="margin-left:auto;color:var(--success)">✓</span>':''}
+    </div>`).join('');
+
+  // Activity chart
+  const vals = [65,80,45,90,70,85,60,95,75,88,72,91];
+  document.getElementById('activity-chart').innerHTML = vals.map((h,i) => `
+    <div class="bar-col">
+      <div class="bar${i===11?' current':''}" style="height:${h}%"></div>
+      <div class="bar-label">${'JFMAMJJASOND'[i]}</div>
+    </div>`).join('');
+
+  // Pre-fill contact
+  document.getElementById('c-name').value  = user.name||'';
+  document.getElementById('c-email').value = user.email||'';
+  document.getElementById('c-phone').value = user.phone||'';
+}
+
+function logoutMember() {
+  document.getElementById('member-overlay').classList.remove('active');
+  document.body.style.overflow = '';
+  currentUser = null;
+  showToast('Logged out successfully','info');
+}
+function memberNav(btn, sec) {
+  document.querySelectorAll('#member-overlay .dash-nav-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('#member-overlay .dash-section').forEach(s => s.classList.remove('active'));
+  document.getElementById(sec).classList.add('active');
+}
+function submitInquiry() {
+  const name  = document.getElementById('c-name').value.trim();
+  const email = document.getElementById('c-email').value.trim();
+  const phone = document.getElementById('c-phone').value.trim();
+  const msg   = document.getElementById('c-msg').value.trim();
+  if (!name||!email||!msg) { showToast('Please fill all required fields','error'); return; }
+  DB.inquiries.unshift({ id:'i'+Date.now(), name, email, phone, message:msg, date:new Date().toISOString().split('T')[0], status:'new' });
+  document.getElementById('c-msg').value = '';
+  showToast("Message sent! We'll reply soon. ✓",'success');
+}
+
+// Close auth on backdrop click
+document.getElementById('auth-overlay').addEventListener('click', function(e) { if(e.target===this) closeAuth(); });
+</script>
+</body>
+</html>
